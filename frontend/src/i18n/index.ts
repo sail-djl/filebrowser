@@ -38,6 +38,8 @@ import("dayjs/locale/zh-tw");
 // at once using the import syntax
 import messages from "@intlify/unplugin-vue-i18n/messages";
 
+export const DEFAULT_LOCALE = "zh-cn";
+
 export function detectLocale() {
   // locale is an RFC 5646 language tag
   // https://developer.mozilla.org/en-US/docs/Web/API/Navigator/language
@@ -142,7 +144,7 @@ export function detectLocale() {
       break;
 
     default:
-      locale = "en";
+      locale = DEFAULT_LOCALE;
   }
 
   return locale;
@@ -164,8 +166,8 @@ export function detectLocale() {
 export const rtlLanguages = ["he", "ar"];
 
 export const i18n = createI18n({
-  locale: detectLocale(),
-  fallbackLocale: "en",
+  locale: DEFAULT_LOCALE,
+  fallbackLocale: DEFAULT_LOCALE,
   messages,
   // expose i18n.global for outside components
   legacy: true,
